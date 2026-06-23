@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSS Pension Estimator Philippines 2025 | cjombb</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f4f8;color:#1a202c;min-height:100vh}
+  header{background:linear-gradient(135deg,#3b0764,#6d28d9);color:white;padding:28px 24px 20px;text-align:center}
+  header h1{font-size:1.7rem;font-weight:700;margin-bottom:4px}
+  header p{font-size:0.85rem;opacity:0.85}
+  .badge{display:inline-block;background:rgba(255,255,255,0.18);border-radius:20px;padding:3px 12px;font-size:0.75rem;margin-top:8px}
+  .container{max-width:960px;margin:0 auto;padding:20px 16px 40px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:680px){.container{grid-template-columns:1fr}}
+  .card{background:white;border-radius:12px;padding:22px;box-shadow:0 1px 8px rgba(0,0,0,0.08)}
+  .card.full{grid-column:1/-1}
+  .card-title{font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#6d28d9;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid #f5f3ff}
+  label{display:block;font-size:0.82rem;font-weight:600;color:#374151;margin-bottom:5px;margin-top:14px}
+  label:first-of-type{margin-top:0}
+  input[type=number],select,input[type=range]{width:100%;border-radius:8px;color:#111827}
+  input[type=number],select{padding:10px 12px;border:1.5px solid #d1d5db;font-size:0.95rem;background:#f9fafb}
+  input[type=range]{accent-color:#6d28d9;margin-top:4px}
+  input:focus,select:focus{outline:none;border-color:#6d28d9;background:white}
+  .pfx{position:relative}
+  .pfx span{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#6b7280;font-weight:600;font-size:0.9rem;pointer-events:none}
+  .pfx input{padding-left:28px}
+  .result-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f3f4f6;font-size:0.9rem}
+  .result-row:last-child{border-bottom:none}
+  .result-label{color:#374151}
+  .result-label small{display:block;color:#9ca3af;font-size:0.75rem}
+  .result-value{font-weight:700;font-size:0.95rem}
+  .red{color:#dc2626}.green{color:#16a34a}.purple{color:#6d28d9}.blue{color:#2563eb}
+  .banner{border-radius:10px;padding:16px;text-align:center;color:white;margin-top:14px}
+  .banner.purple-bg{background:linear-gradient(135deg,#3b0764,#6d28d9)}
+  .banner .amount{font-size:2rem;font-weight:800;letter-spacing:-0.02em}
+  .banner .lbl{font-size:0.8rem;opacity:0.85;margin-bottom:4px}
+  .banner .sub{font-size:0.82rem;opacity:0.75;margin-top:4px}
+  .warn-box{background:#fefce8;border:1px solid #fde047;border-radius:8px;padding:10px 12px;font-size:0.78rem;color:#713f12;margin-top:12px}
+  .info-box{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:8px;padding:10px 12px;font-size:0.78rem;color:#3b0764;margin-top:12px}
+  .divider{height:1px;background:#e5e7eb;margin:14px 0}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+  .tile{background:#3b0764;border-radius:10px;padding:14px 12px;text-align:center}
+  .tile .tl{font-size:0.7rem;color:rgba(255,255,255,0.65);font-weight:600;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em}
+  .tile .tv{font-size:1.05rem;font-weight:800;color:#fff}
+  .scenario-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:500px){.scenario-grid{grid-template-columns:1fr}}
+  .s-card{border-radius:10px;padding:14px 12px;text-align:center;border:1.5px solid #ddd6fe}
+  .s-card .sl{font-size:0.72rem;font-weight:700;color:#6d28d9;margin-bottom:6px;text-transform:uppercase}
+  .s-card .sv{font-size:1.1rem;font-weight:800;color:#3b0764}
+  .s-card .sd{font-size:0.72rem;color:#6b7280;margin-top:4px}
+  .progress{height:12px;border-radius:6px;background:#e9d5ff;margin:10px 0 4px;overflow:hidden}
+  .progress-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#6d28d9,#a855f7);transition:width 0.5s}
+  footer{text-align:center;font-size:0.75rem;color:#6b7280;padding:16px;max-width:960px;margin:0 auto}
+  footer a{color:#6d28d9;text-decoration:none}
+  .slider-val{font-size:1.1rem;font-weight:800;color:#6d28d9;text-align:center;margin-top:4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏖️ SSS Pension Estimator</h1>
+  <p>Estimate your monthly SSS retirement pension · Philippines 2025</p>
+  <div class="badge">github.com/cjombb</div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <div class="card-title">📝 Your SSS Details</div>
+
+    <label>Current Age</label>
+    <input type="number" id="currentAge" value="25" min="18" max="65" oninput="calc()">
+
+    <label>Retirement Age</label>
+    <select id="retireAge" onchange="calc()">
+      <option value="60">60 — Early Retirement</option>
+      <option value="65" selected>65 — Regular Retirement</option>
+    </select>
+
+    <label>Years of SSS Contributions So Far</label>
+    <input type="range" id="cysSlider" min="0" max="40" value="0" oninput="updateSlider();calc()">
+    <div class="slider-val" id="cysVal">0 years</div>
+
+    <label>Average Monthly Salary Credit (AMSC) (₱)
+      <span style="font-weight:400;color:#6b7280">Your average monthly salary used for SSS contributions</span>
+    </label>
+    <div class="pfx"><span>₱</span>
+      <input type="number" id="amsc" value="20000" oninput="calc()">
+    </div>
+
+    <label>Expected Annual Salary Growth (%)</label>
+    <input type="number" id="salaryGrowth" value="5" step="0.5" oninput="calc()">
+
+    <div class="info-box">
+      📋 <strong>Credited Years of Service (CYS)</strong> = number of calendar years with at least 6 SSS contributions paid. You need at least <strong>10 CYS (120 monthly contributions)</strong> to qualify for a monthly pension. Below 10 CYS, SSS pays a lump sum refund instead. Minimum pension is <strong>₱1,200</strong> for 10–19 CYS and <strong>₱2,400</strong> for 20+ CYS, plus a <strong>₱1,000 additional benefit</strong> for all pensioners.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">💰 Estimated Pension</div>
+
+    <div class="result-row">
+      <div class="result-label">Current Age</div>
+      <div class="result-value" id="r_age">0</div>
+    </div>
+    <div class="result-row">
+      <div class="result-label">Years Until Retirement</div>
+      <div class="result-value blue" id="r_yrsLeft">0</div>
+    </div>
+    <div class="result-row">
+      <div class="result-label">Total CYS at Retirement</div>
+      <div class="result-value purple" id="r_totalCYS">0</div>
+    </div>
+    <div class="result-row">
+      <div class="result-label">Projected AMSC at Retirement<small>With salary growth</small></div>
+      <div class="result-value" id="r_projAMSC">₱0</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="result-row">
+      <div class="result-label">Formula 1<small>₱300 + 20% AMSC + 2% × AMSC × (CYS−10)</small></div>
+      <div class="result-value" id="r_f1">₱0</div>
+    </div>
+    <div class="result-row">
+      <div class="result-label">Formula 2<small>40% of AMSC</small></div>
+      <div class="result-value" id="r_f2">₱0</div>
+    </div>
+    <div class="result-row">
+      <div class="result-label">Minimum Pension<small>₱2,400 (≥20 CYS) or ₱1,200 (10–19 CYS)</small></div>
+      <div class="result-value" id="r_min">₱0</div>
+    </div>
+
+    <div class="result-row">
+      <div class="result-label">Basic Pension (highest formula)<small>Before ₱1,000 supplement</small></div>
+      <div class="result-value purple" id="r_basic">₱0</div>
+    </div>
+    <div class="result-row">
+      <div class="result-label">₱1,000 Additional Benefit<small>RA 11199 Sec. 12-C · All pensioners</small></div>
+      <div class="result-value green" id="r_supplement">+₱1,000</div>
+    </div>
+
+    <div class="banner purple-bg">
+      <div class="lbl">ESTIMATED MONTHLY PENSION</div>
+      <div class="amount" id="r_pension">₱0</div>
+      <div class="sub" id="r_pensionSub">Basic + ₱1,000 supplement</div>
+    </div>
+  </div>
+
+  <!-- Retirement readiness -->
+  <div class="card full">
+    <div class="card-title">📊 Retirement Scenarios</div>
+    <div class="scenario-grid" id="scenarioGrid"></div>
+  </div>
+
+  <!-- Lifetime value -->
+  <div class="card full">
+    <div class="card-title">💵 Pension Lifetime Value</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px" id="lifetimeGrid"></div>
+    <div class="warn-box" style="margin-top:14px">
+      ⚠️ SSS pension alone is typically <strong>not enough</strong> for retirement. The average SSS pension is around ₱5,000–₱8,000/month. Consider supplementing with Pag-IBIG MP2, PERA, VUL, or index fund investing.
+    </div>
+  </div>
+
+  <div class="card full">
+    <div class="card-title">📊 Summary</div>
+    <div class="tiles" id="tiles"></div>
+  </div>
+
+  <div class="card full">
+    <div class="card-title">ℹ️ How SSS Pension is Computed</div>
+    <div style="font-size:0.88rem;color:#374151;line-height:1.9">
+      <p>SSS uses <strong>the highest</strong> of three formulas, then adds ₱1,000:</p>
+      <br>
+      <p><strong>Formula 1:</strong> ₱300 + (20% × AMSC) + (2% × AMSC × (CYS − 10))<br>
+      <em>Requires at least 10 CYS. Rewards longer contribution periods.</em></p>
+      <br>
+      <p><strong>Formula 2:</strong> 40% × AMSC</p>
+      <br>
+      <p><strong>Minimum Pension:</strong> ₱2,400/month if CYS ≥ 20 · ₱1,200/month if CYS 10–19</p>
+      <br>
+      <p><strong>+ ₱1,000 Additional Benefit</strong> (RA 11199 Sec. 12-C, effective Jan 2017) — added on top for all pensioners.</p>
+      <br>
+      <p><strong>Qualifying condition:</strong> You need at least <strong>120 monthly contributions (10 CYS)</strong> to receive a monthly pension. Below that, SSS pays a lump sum refund of your contributions instead.</p>
+      <br>
+      <p><strong>AMSC</strong> = Average Monthly Salary Credit = average of your MSC over your entire contribution history. Max MSC is ₱35,000 (Jan 2025).</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Built by <strong>cjombb</strong> · <a href="https://github.com/cjombb" target="_blank">github.com/cjombb</a><br>
+  Source: SSS Republic Act 11199 (Social Security Act of 2018) · SSS Pension Formula<br>
+  Please note that this is not financial advice and is intended as a guide only. Consult a licensed financial advisor for personalized recommendations.
+</footer>
+
+<script>
+function updateSlider() {
+  const val = document.getElementById('cysSlider').value;
+  document.getElementById('cysVal').textContent = val + ' year' + (val!=1?'s':'');
+}
+
+function fmt(n){ return '₱' + Math.round(n).toLocaleString('en-PH'); }
+
+function calcPension(amsc, cys) {
+  // Need at least 10 CYS (120 monthly contributions) for monthly pension
+  if (cys < 10) return { pension: 0, formula: 'Lump sum only (< 10 CYS)', f1:0, f2:0, fmin:0, supplement:0 };
+  const f1 = 300 + 0.20*amsc + 0.02*amsc*(cys-10);
+  const f2 = 0.40 * amsc;
+  // Minimum pension: ₱2,400 if CYS ≥ 20, ₱1,200 if CYS 10–19 (SSS RA 11199)
+  const fmin = cys >= 20 ? 2400 : 1200;
+  const basic = Math.max(f1, f2, fmin);
+  const supplement = 1000; // RA 11199 Sec. 12-C: ₱1,000 additional benefit (effective Jan 2017)
+  const pension = basic + supplement;
+  let formula = basic===f1?'Formula 1':basic===f2?'Formula 2':'Minimum Pension';
+  return {pension, formula, f1, f2, fmin, supplement, basic};
+}
+
+function calc() {
+  const currentAge = parseInt(document.getElementById('currentAge').value) || 25;
+  const retireAge = parseInt(document.getElementById('retireAge').value) || 65;
+  const cysNow = parseInt(document.getElementById('cysSlider').value) || 0;
+  const amsc = parseFloat(document.getElementById('amsc').value) || 0;
+  const growth = (parseFloat(document.getElementById('salaryGrowth').value) || 0) / 100;
+
+  const yrsLeft = Math.max(retireAge - currentAge, 0);
+  const totalCYS = Math.min(cysNow + yrsLeft, 40); // SSS caps at 40 CYS effectively
+  const projAMSC = Math.min(amsc * Math.pow(1+growth, yrsLeft), 35000); // MSC cap ₱35k
+
+  const {pension, formula, f1, f2, fmin} = calcPension(projAMSC, totalCYS);
+
+  document.getElementById('r_age').textContent = currentAge + ' years old';
+  document.getElementById('r_yrsLeft').textContent = yrsLeft + ' years';
+  document.getElementById('r_totalCYS').textContent = totalCYS + ' years';
+  document.getElementById('r_projAMSC').textContent = fmt(projAMSC);
+  document.getElementById('r_f1').textContent = totalCYS < 10 ? 'N/A (< 10 CYS)' : fmt(f1);
+  document.getElementById('r_f2').textContent = totalCYS < 10 ? 'N/A (< 10 CYS)' : fmt(f2);
+  document.getElementById('r_min').textContent = totalCYS < 10 ? 'N/A (< 10 CYS)' : fmt(fmin);
+  document.getElementById('r_basic').textContent = totalCYS < 10 ? '₱0 (lump sum only)' : fmt(pension - 1000);
+  document.getElementById('r_supplement').textContent = totalCYS < 10 ? '₱0' : '+₱1,000';
+  document.getElementById('r_pension').textContent = fmt(pension);
+  document.getElementById('r_pensionSub').textContent = totalCYS < 10 ? 'Less than 10 CYS — lump sum only' : `Basic + ₱1,000 · ${formula} · ${totalCYS} CYS`;
+
+  // Scenarios: retire at 60 vs 65 vs current CYS
+  const s1 = calcPension(projAMSC, totalCYS);
+  const cys60 = Math.min(cysNow + Math.max(60-currentAge,0), 40);
+  const amsc60 = Math.min(amsc * Math.pow(1+growth, Math.max(60-currentAge,0)), 35000);
+  const s2 = calcPension(amsc60, cys60);
+  const s3 = calcPension(amsc, cysNow);
+
+  document.getElementById('scenarioGrid').innerHTML = [
+    {label:`Retire at ${retireAge} (Planned)`, data:s1, cys:totalCYS, amsc:projAMSC},
+    {label:'Retire at 60 (Early)', data:s2, cys:cys60, amsc:amsc60},
+    {label:'Retire Today (Current)', data:s3, cys:cysNow, amsc:amsc},
+  ].map(sc => `
+    <div class="s-card">
+      <div class="sl">${sc.label}</div>
+      <div class="sv">${fmt(sc.data.pension)}/mo</div>
+      <div class="sd">${sc.cys} CYS · AMSC ${fmt(sc.amsc)}</div>
+      <div class="sd" style="margin-top:4px">${sc.data.formula}</div>
+    </div>`).join('');
+
+  // Lifetime value (10, 15, 20 years of pension)
+  document.getElementById('lifetimeGrid').innerHTML = [10,15,20].map(yrs => `
+    <div style="background:#f5f3ff;border:1.5px solid #ddd6fe;border-radius:10px;padding:14px;text-align:center">
+      <div style="font-size:0.75rem;color:#6d28d9;font-weight:700;margin-bottom:6px">${yrs} YEARS OF PENSION</div>
+      <div style="font-size:1.1rem;font-weight:800;color:#3b0764">${fmt(pension*12*yrs)}</div>
+      <div style="font-size:0.72rem;color:#6b7280;margin-top:4px">${fmt(pension)}/mo × ${yrs*12} months</div>
+    </div>`).join('');
+
+  // Tiles
+  const tiles = [
+    {l:'Years Until Retirement', v: yrsLeft+''},
+    {l:'Total CYS at Retirement', v: totalCYS+''},
+    {l:'Projected AMSC', v: fmt(projAMSC)},
+    {l:'Monthly Pension', v: fmt(pension)},
+    {l:'Annual Pension', v: fmt(pension*12)},
+    {l:'Formula Used', v: formula},
+  ];
+  document.getElementById('tiles').innerHTML = tiles.map(t=>`
+    <div class="tile"><div class="tl">${t.l}</div><div class="tv">${t.v}</div></div>`).join('');
+}
+
+updateSlider();
+calc();
+</script>
+</body>
+</html>
